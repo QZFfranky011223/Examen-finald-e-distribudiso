@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estudiante</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; }
+    input, select, button { padding: 6px; margin: 4px 0; }
+    pre { background: #f2f2f2; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h3>Consulta Universitario</h3>
+  <input RU="RUuniversitario" placeholder="RUuniversitario" value="">
+  <button id="Consultar" onclick="reservar()">Consultar</button>  
+  <script>
+    const API = 'http://localhost:4000';
+    let token = '';
+    const valor = id => document.getElementById(id).value.trim();
+    const mostrar = texto => document.getElementById('salida').textContent = texto;
+    document.getElementById('fecha').value = new Date().toISOString().slice(0, 10);
+
+    async function Consultar(ruta, cuerpo) {
+      const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const r = await fetch(API + ruta, { method: 'POST', headers, body: JSON.stringify(cuerpo) });
+      return { codigo: r.status, datos: await r.json() };
+    }
+    {
+        mensaje.textContent = 'No se pudo conectar con la Central: ' + e.message;
+      }
+
+  </script>
+</body>
